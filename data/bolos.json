@@ -258,7 +258,7 @@
         { "nome": "Formato maior", "preco": 50 }
       ],
       "imagem": null,
-      "categoria": "Sem calda",
+      "categoria": "Com calda",
       "disponivel": true
     }
   ]

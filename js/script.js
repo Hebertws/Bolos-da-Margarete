@@ -601,7 +601,7 @@ const bolosData = [
         { label: 'Normal', preco: 30.00 },
         { label: 'Formato Maior', preco: 55.00 }
     ] },
-    { nome: 'Bolo de Ninho', categoria: 'sem-calda', tamanhos: [
+    { nome: 'Bolo de Ninho', categoria: 'com-calda', tamanhos: [
         { label: 'Normal', preco: 25.00 },
         { label: 'Formato Maior', preco: 50.00 }
     ] }
