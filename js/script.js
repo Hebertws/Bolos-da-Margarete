@@ -236,7 +236,13 @@ function inicializarIndicadores() {
 
 function atualizarCarrossel() {
     const carrossel = document.getElementById('carrossel');
-    carrossel.style.transform = `translateX(-${indiceAtual * 100}%)`;
+    // O item ativo fica centralizado e os vizinhos aparecem nas laterais
+    carrossel.style.transform = `translateX(calc(var(--margem) - ${indiceAtual} * var(--largura)))`;
+    carrossel.querySelectorAll('.galeria-item').forEach((item, i) => {
+        item.classList.toggle('ativo', i === indiceAtual);
+        const link = item.querySelector('a');
+        if (link) link.tabIndex = i === indiceAtual ? 0 : -1;
+    });
 
     document.querySelectorAll('.indicador').forEach((ind, i) => {
         ind.classList.toggle('ativo', i === indiceAtual);
@@ -288,7 +294,22 @@ function criarItemCarrossel(produto) {
     const titulo = document.createElement('h3');
     titulo.textContent = produto.nome;
 
-    item.append(imagem, titulo);
+    const legenda = document.createElement('div');
+    legenda.className = 'galeria-legenda';
+    legenda.appendChild(titulo);
+
+    const dados = bolosData.find(bolo => bolo.nome === produto.nome);
+    const preco = dados?.tamanhos?.[0]?.preco;
+    if (preco) {
+        legenda.appendChild(criarElementoTexto('galeria-preco', `A partir de R$ ${formatarValorPedido(preco)}`));
+    }
+
+    const link = document.createElement('a');
+    link.href = '#encomenda';
+    link.textContent = 'Encomendar';
+    legenda.appendChild(link);
+
+    item.append(imagem, legenda);
     return item;
 }
 
@@ -326,6 +347,7 @@ async function carregarCarrossel() {
         itensCarrossel = bolos.length;
         indiceAtual = 0;
         inicializarIndicadores();
+        atualizarCarrossel();
         container.hidden = itensCarrossel === 0;
         indicadores.hidden = itensCarrossel < 2;
         container.querySelectorAll('.carrossel-btn').forEach(botao => {
@@ -517,6 +539,11 @@ document.getElementById('carrossel').addEventListener('click', function (e) {
     if (!imagem) return;
 
     e.stopPropagation();
+    const indice = [...this.children].indexOf(imagem.closest('.galeria-item'));
+    if (indice !== indiceAtual) {
+        irParaSlide(indice);
+        return;
+    }
     abrirLightbox(imagem.src, imagem.alt);
 });
 
@@ -605,7 +632,7 @@ const bolosData = [
         { label: 'Normal', preco: 25.00 },
         { label: 'Formato Maior', preco: 50.00 }
     ] },
-    { nome: 'Pudim', categoria: 'sobremesas', preco: null }
+    { nome: 'Pudim', categoria: 'sobremesas', preco: 35.00 }
 ];
 
 let pedidoAtual = {};
@@ -1308,6 +1335,9 @@ function inicializarEfeitoHero() {
         frameCursor = null;
         hero.style.setProperty('--cursor-x', `${pontoCursor.x}px`);
         hero.style.setProperty('--cursor-y', `${pontoCursor.y}px`);
+        // Parallax: posição do cursor normalizada entre -1 e 1
+        hero.style.setProperty('--px', (pontoCursor.x / hero.clientWidth * 2 - 1).toFixed(3));
+        hero.style.setProperty('--py', (pontoCursor.y / hero.clientHeight * 2 - 1).toFixed(3));
     }
 
     function criarParticula(x, y) {
@@ -1358,6 +1388,10 @@ function inicializarEfeitoHero() {
 
     hero.addEventListener('pointerleave', function () {
         hero.classList.remove('is-cursor-active');
+        cancelAnimationFrame(frameCursor);
+        frameCursor = null;
+        hero.style.setProperty('--px', 0);
+        hero.style.setProperty('--py', 0);
     });
 }
 

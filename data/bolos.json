@@ -251,11 +251,11 @@
     {
       "id": 21,
       "nome": "Bolo de Ninho",
-      "descricao": "Consulte os detalhes do sabor e os tamanhos disponíveis ao fazer sua encomenda.",
+      "descricao": "Disponível sem morango ou com morango.",
       "preco": 25,
       "opcoes": [
-        { "nome": "Normal", "preco": 25 },
-        { "nome": "Formato maior", "preco": 50 }
+        { "nome": "Sem morango", "preco": 25 },
+        { "nome": "Com morango", "preco": 30 }
       ],
       "imagem": "assets/imagens/BoloNinho.webp",
       "categoria": "Com calda",
@@ -265,7 +265,7 @@
       "id": 22,
       "nome": "Pudim",
       "descricao": "Pudim cremoso com calda de caramelo.",
-      "preco": null,
+      "preco": 35,
       "imagem": null,
       "categoria": "Sobremesas",
       "disponivel": true
