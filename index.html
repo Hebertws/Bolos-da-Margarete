@@ -4,33 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Delícias da Margarete: bolos caseiros, palha italiana e sobremesas especiais de Natal em breve.">
+    <meta name="description" content="Delícias da Margarete: bolos caseiros e palha italiana artesanais com muito carinho.">
     <meta property="og:title" content="Delícias da Margarete">
-    <meta property="og:description" content="Conheça as sobremesas especiais de Natal da Margarete. Tamanhos, sabores e valores serão divulgados em breve.">
-    <title>Delícias da Margarete - Sobremesas de Natal</title>
+    <meta property="og:description" content="Bolos caseiros e palha italiana artesanais feitos com carinho.">
+    <title>Delícias da Margarete - Bolos Caseiros Deliciosos</title>
     <link rel="icon" type="image/png" href="assets/icons/favicon.png">
     <link rel="stylesheet" href="css/style.css?v=20261031-5">
     <link rel="stylesheet" href="css/style-mobile-fixes.css?v=20261031-5">
-    <!-- Tema de Natal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-    <link rel="stylesheet" href="css/natal.css?v=20261111-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
 </head>
 
-<body class="tema-natal">
-    <!-- Faixa de Natal -->
-    <div class="natal-faixa" role="note">
-        <span class="orn" aria-hidden="true">✦</span>
-        Especial de Natal: <strong>4 sobremesas especiais • detalhes em breve</strong>
-        <a href="#pudim-natal">Ver destaques</a>
-        <span class="orn" aria-hidden="true">✦</span>
-    </div>
-
+<body>
     <!-- Header -->
     <header class="header">
         <div class="container header-row">
@@ -67,112 +54,11 @@
         <div class="hero-cursor-effects" aria-hidden="true"></div>
 
         <div class="hero-content">
-            <img class="hero-character" src="assets/icons/PersonagemNatal.png"
+            <img class="hero-character" src="assets/icons/Personagem.png"
                 alt="Personagem da Margarete segurando um bolo de chocolate" fetchpriority="high">
             <div class="hero-copy">
-                <span class="hero-selo">✦ Natal 2026 ✦</span>
                 <h2>Delícias da Margarete</h2>
-                <p>Um Natal mais doce, feito com amor e ingredientes de qualidade para sua família</p>
-                <div class="hero-acoes">
-                    <a href="#pudim-natal" class="btn-natal"><i class="fas fa-gift"></i> Sobremesas de Natal</a>
-                    <a href="#encomenda" class="btn-natal-outline">Fazer encomenda</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Destaque de Natal -->
-    <section id="pudim-natal" class="pudim-natal" aria-labelledby="pudimTitulo">
-        <div class="container">
-            <div class="natal-divisor" aria-hidden="true">✦</div>
-            <article class="pudim-cartao">
-                <span class="pudim-selo">Especial de Natal</span>
-
-                <div class="pudim-arte">
-                    <svg class="pudim-svg" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de um pudim com calda de caramelo e ramo de azevinho">
-                      <defs>
-                        <linearGradient id="pdBody" x1="0" x2="1" y1="0" y2="0">
-                          <stop offset="0" stop-color="#eec46a"/>
-                          <stop offset=".5" stop-color="#fbe5a8"/>
-                          <stop offset="1" stop-color="#e0ac48"/>
-                        </linearGradient>
-                        <linearGradient id="pdCaramel" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0" stop-color="#d4852a"/>
-                          <stop offset="1" stop-color="#8f4a12"/>
-                        </linearGradient>
-                        <radialGradient id="pdPlate" cx=".5" cy=".35" r=".75">
-                          <stop offset="0" stop-color="#fffaf0"/>
-                          <stop offset="1" stop-color="#e9d9b0"/>
-                        </radialGradient>
-                      </defs>
-                      <ellipse cx="200" cy="302" rx="160" ry="15" fill="#000" opacity=".2"/>
-                      <ellipse cx="200" cy="274" rx="168" ry="42" fill="url(#pdPlate)" stroke="#c9a24b" stroke-width="3"/>
-                      <ellipse cx="200" cy="274" rx="138" ry="31" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="2 5" opacity=".85"/>
-                      <ellipse cx="200" cy="268" rx="116" ry="26" fill="url(#pdCaramel)"/>
-                      <ellipse cx="162" cy="262" rx="38" ry="5" fill="#fff" opacity=".2"/>
-                      <path d="M132 148 C112 190 106 232 112 264 C138 284 262 284 288 264 C294 232 288 190 268 148 A68 17 0 0 0 132 148 Z" fill="url(#pdBody)"/>
-                      <path d="M126 180 C120 210 122 238 131 260" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" fill="none"/>
-                      <ellipse cx="200" cy="148" rx="68" ry="17" fill="url(#pdCaramel)"/>
-                      <path d="M132 148 A68 17 0 0 0 268 148 L268 160 C268 176 258 178 256 164 C254 192 244 194 242 168 C238 178 232 180 230 168 C226 198 214 198 212 170 C206 178 198 178 194 170 C190 188 180 188 178 168 C172 178 164 178 162 166 C158 184 148 184 146 164 C142 174 134 174 132 160 Z" fill="url(#pdCaramel)"/>
-                      <ellipse cx="178" cy="145" rx="24" ry="4" fill="#fff" opacity=".28"/>
-                      <g>
-                        <path d="M200 142 C182 124 160 130 156 146 C170 148 186 152 200 142 Z" fill="#1f6b4a"/>
-                        <path d="M200 142 C218 124 240 130 244 146 C230 148 214 152 200 142 Z" fill="#17583c"/>
-                        <path d="M200 142 L166 140 M200 142 L234 140" stroke="#0f3b2a" stroke-width="1.2" opacity=".6"/>
-                        <circle cx="192" cy="144" r="7" fill="#c4263a"/>
-                        <circle cx="208" cy="143" r="7" fill="#b21f33"/>
-                        <circle cx="200" cy="152" r="7" fill="#d12f44"/>
-                        <circle cx="190" cy="141.5" r="2" fill="#fff" opacity=".7"/>
-                        <circle cx="206" cy="140.5" r="2" fill="#fff" opacity=".7"/>
-                        <circle cx="198" cy="149.5" r="2" fill="#fff" opacity=".7"/>
-                      </g>
-                      <g fill="#f0d98a">
-                        <path class="faisca" d="M62 92 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3z"/>
-                        <path class="faisca f2" d="M338 118 l2.5 -7 2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5z"/>
-                        <path class="faisca f3" d="M318 38 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2z"/>
-                        <path class="faisca f2" d="M92 30 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2z"/>
-                      </g>
-                    </svg>
-                    <!-- Quando tiver uma foto real, salve como assets/imagens/Pudim.webp: ela aparece no lugar da ilustração. -->
-                    <img class="pudim-foto" src="assets/imagens/Pudim.webp" alt="Pudim de Natal da Margarete"
-                        loading="lazy" decoding="async" onerror="this.remove()">
-                </div>
-
-                <div class="pudim-texto">
-                    <span class="pudim-eyebrow">Edição de Natal</span>
-                    <h2 id="pudimTitulo">Pudim de Natal <em>da Margarete</em></h2>
-                    <p>Uma das sobremesas especiais preparadas para deixar a sua ceia ainda mais doce.</p>
-
-                    <div class="natal-detalhe">
-                        <strong>3 tamanhos</strong>
-                        <span>Valores em confirmação</span>
-                    </div>
-                </div>
-            </article>
-
-            <div class="natal-outras" aria-labelledby="natalOutrasTitulo">
-                <h2 id="natalOutrasTitulo">Mais sobremesas para celebrar</h2>
-                <p>Os nomes e valores serão divulgados assim que estiverem confirmados.</p>
-                <div class="natal-outras-grid">
-                    <article class="natal-outra-card">
-                        <span class="natal-outra-icone" aria-hidden="true"><i class="fas fa-star"></i></span>
-                        <h3>Outra sobremesa especial 1</h3>
-                        <p>2 tamanhos</p>
-                        <span>Nome e valores em breve</span>
-                    </article>
-                    <article class="natal-outra-card">
-                        <span class="natal-outra-icone" aria-hidden="true"><i class="fas fa-star"></i></span>
-                        <h3>Outra sobremesa especial 2</h3>
-                        <p>2 tamanhos</p>
-                        <span>Nome e valores em breve</span>
-                    </article>
-                    <article class="natal-outra-card">
-                        <span class="natal-outra-icone" aria-hidden="true"><i class="fas fa-star"></i></span>
-                        <h3>Outra sobremesa especial 3</h3>
-                        <p>2 tamanhos</p>
-                        <span>Nome e valores em breve</span>
-                    </article>
-                </div>
+                <p>Feitos com amor e ingredientes de qualidade para sua família</p>
             </div>
         </div>
     </section>
@@ -210,10 +96,10 @@
             <p id="carrosselStatus" class="carrossel-status" role="status" hidden></p>
             <div class="carrossel-indicadores" id="indicadores"></div>
 
-            <!-- Botão Ver Galeria Completa -->
+            <!-- Botão para o cardápio completo -->
             <div class="galeria-completa-btn-container">
                 <a class="btn btn-primary" href="cardapio.html">
-                    <i class="fas fa-th"></i> Ver Galeria Completa
+                    <i class="fas fa-th"></i> Ver Cardápio Completo
                 </a>
             </div>
         </div>
@@ -324,7 +210,7 @@
                         <!-- Abas de Categorias -->
                         <div class="abas-bolos" style="margin-bottom: 1.5rem;">
                             <button type="button" class="aba-btn aba-ativo" onclick="filtrarPorCategoria('todos', event)">
-                                <i class="fas fa-list"></i> Todos (20)
+                                <i class="fas fa-list"></i> Todos (21)
                             </button>
                             <button type="button" class="aba-btn" onclick="filtrarPorCategoria('palha', event)">
                                 <i class="fas fa-cookie-bite"></i> Palha Italiana (3)
@@ -337,6 +223,9 @@
                             </button>
                             <button type="button" class="aba-btn" onclick="filtrarPorCategoria('sem-calda', event)">
                                 <i class="fas fa-bread-slice"></i> Sem Calda (6)
+                            </button>
+                            <button type="button" class="aba-btn" onclick="filtrarPorCategoria('sobremesas', event)">
+                                <i class="fas fa-cookie"></i> Sobremesas (1)
                             </button>
                         </div>
 
@@ -406,6 +295,7 @@
                             <option value="Broa de Farinha de Milho com Coco e Queijo">Broa de Farinha de Milho com Coco e Queijo</option>
                             <option value="Bolo de Mandioca">Bolo de Mandioca</option>
                             <option value="Bolo de Ninho">Bolo de Ninho</option>
+                            <option value="Pudim">Pudim</option>
                             <option value="Palha Italiana Tradicional">Palha Italiana Tradicional</option>
                             <option value="Palha Italiana Ninho">Palha Italiana Ninho</option>
                             <option value="Palha Italiana Oreo">Palha Italiana Oreo</option>
@@ -489,7 +379,6 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p class="footer-natal">Feliz Natal! 🎄</p>
             <p>&copy; 2026 Delícias da Margarete. Todos os direitos reservados.</p>
             <div class="social-links">
                 <a href="https://www.instagram.com/margareteolisouza?igsh=MXdsdndoMWRxamhudg=="><i
@@ -538,6 +427,5 @@
     <script src="js/site.js?v=20261031-1"></script>
     <script src="js/firebase-config.js?v=20260729-1"></script>
     <script src="js/script.js?v=20261111-1"></script>
-    <script src="js/natal.js?v=20261111-1"></script>
 </body>
 </html>

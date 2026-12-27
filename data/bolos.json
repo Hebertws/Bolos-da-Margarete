@@ -257,8 +257,17 @@
         { "nome": "Normal", "preco": 25 },
         { "nome": "Formato maior", "preco": 50 }
       ],
-      "imagem": null,
+      "imagem": "assets/imagens/BoloNinho.webp",
       "categoria": "Com calda",
+      "disponivel": true
+    },
+    {
+      "id": 22,
+      "nome": "Pudim",
+      "descricao": "Pudim cremoso com calda de caramelo.",
+      "preco": null,
+      "imagem": null,
+      "categoria": "Sobremesas",
       "disponivel": true
     }
   ]

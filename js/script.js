@@ -320,7 +320,7 @@ async function carregarCarrossel() {
             && (produto.categoria === 'Com calda' || produto.categoria === 'Sem calda')
             && produto.disponivel
             && produto.imagem
-        );
+        ).slice(0, 5);
 
         carrossel.replaceChildren(...bolos.map(criarItemCarrossel));
         itensCarrossel = bolos.length;
@@ -604,7 +604,8 @@ const bolosData = [
     { nome: 'Bolo de Ninho', categoria: 'com-calda', tamanhos: [
         { label: 'Normal', preco: 25.00 },
         { label: 'Formato Maior', preco: 50.00 }
-    ] }
+    ] },
+    { nome: 'Pudim', categoria: 'sobremesas', preco: null }
 ];
 
 let pedidoAtual = {};
@@ -612,6 +613,12 @@ const nomesPaoBatata = new Set(['Pão de Batata sem Recheio', 'Pão de Batata co
 
 function formatarValorPedido(valor) {
     return valor.toFixed(2).replace('.', ',');
+}
+
+function formatarPrecoOpcao(preco) {
+    return preco === null
+        ? 'Consulte o valor'
+        : `R$ ${formatarValorPedido(preco)}`;
 }
 
 function pedidoIncluiPaoBatata() {
@@ -643,6 +650,10 @@ function obterDataMinimaPedido() {
 }
 
 function formatarTextoPrecoCardapio(bolo) {
+    if (bolo.preco === null) {
+        return 'Consulte o valor';
+    }
+
     if (nomesPaoBatata.has(bolo.nome) && Array.isArray(bolo.tamanhos) && bolo.tamanhos.length >= 2) {
         const [unidade, pacote] = bolo.tamanhos;
         return `R$ ${formatarValorPedido(unidade.preco)} unidade / R$ ${formatarValorPedido(pacote.preco)} ${pacote.label.toLowerCase()}`;
@@ -741,14 +752,18 @@ function inicializarEncomenda() {
 
         const precoBolo = document.createElement('span');
         precoBolo.className = 'bolo-preco';
-        precoBolo.textContent = `R$ ${formatarValorPedido(tamanhos[0].preco)}`;
+        precoBolo.textContent = tamanhos[0].preco === null
+            ? 'Consulte o valor'
+            : `R$ ${formatarValorPedido(tamanhos[0].preco)}`;
 
         const tamanhoSelect = document.createElement('select');
         tamanhoSelect.className = 'sabor-palha-select tamanho-select';
         tamanhos.forEach((tamanho, tamanhoIndex) => {
             const option = document.createElement('option');
             option.value = String(tamanhoIndex);
-            option.textContent = `${tamanho.label} - R$ ${formatarValorPedido(tamanho.preco)}`;
+            option.textContent = tamanho.preco === null
+                ? `${tamanho.label} - Consulte o valor`
+                : `${tamanho.label} - R$ ${formatarValorPedido(tamanho.preco)}`;
             tamanhoSelect.appendChild(option);
         });
 
@@ -797,14 +812,14 @@ function inicializarEncomenda() {
                 div.classList.toggle('selecionado', pedido.quantidade > 0);
                 if (tamanhoSelect && typeof pedido.tamanhoIndex === 'number') {
                     tamanhoSelect.value = String(pedido.tamanhoIndex);
-                    precoBolo.textContent = `R$ ${formatarValorPedido(tamanhos[pedido.tamanhoIndex]?.preco ?? tamanhos[0].preco)}`;
+                    precoBolo.textContent = formatarPrecoOpcao(tamanhos[pedido.tamanhoIndex]?.preco ?? tamanhos[0].preco);
                 }
             } else {
                 input.value = '0';
                 div.classList.remove('selecionado');
                 if (tamanhoSelect) {
                     tamanhoSelect.value = '0';
-                    precoBolo.textContent = `R$ ${formatarValorPedido(tamanhos[0].preco)}`;
+                    precoBolo.textContent = formatarPrecoOpcao(tamanhos[0].preco);
                 }
             }
         };
@@ -820,7 +835,7 @@ function inicializarEncomenda() {
             }
 
             if (tamanhoSelect) {
-                precoBolo.textContent = `R$ ${formatarValorPedido(tamanhoSelecionado.preco)}`;
+                precoBolo.textContent = formatarPrecoOpcao(tamanhoSelecionado.preco);
             }
 
             if (quantidade > 0) {

@@ -7,8 +7,39 @@ const filtrosCardapio = document.getElementById('menuFilters');
 const produtosCardapio = document.getElementById('menuProducts');
 const statusCardapio = document.getElementById('menuStatus');
 const contadorProdutos = document.getElementById('productCount');
+const modalLightbox = document.getElementById('modalLightbox');
+const imagemLightbox = document.getElementById('lightboxImg');
+const tituloLightbox = document.getElementById('lightboxTitulo');
+const botaoFecharLightbox = document.getElementById('lightboxClose');
 let produtos = [];
 let categoriaSelecionada = 'Todos';
+let acionadorLightbox = null;
+
+function abrirLightboxProduto(src, titulo) {
+    acionadorLightbox = document.activeElement;
+    imagemLightbox.src = src;
+    imagemLightbox.alt = titulo;
+    tituloLightbox.textContent = titulo;
+    modalLightbox.classList.add('ativo');
+    document.body.style.overflow = 'hidden';
+    botaoFecharLightbox.focus();
+}
+
+function fecharLightboxProduto() {
+    modalLightbox.classList.remove('ativo');
+    document.body.style.overflow = '';
+    if (acionadorLightbox instanceof HTMLElement) acionadorLightbox.focus();
+}
+
+botaoFecharLightbox.addEventListener('click', fecharLightboxProduto);
+modalLightbox.addEventListener('click', evento => {
+    if (evento.target === modalLightbox) fecharLightboxProduto();
+});
+document.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape' && modalLightbox.classList.contains('ativo')) {
+        fecharLightboxProduto();
+    }
+});
 
 function validarProduto(produto) {
     return produto
@@ -47,20 +78,26 @@ function criarPlaceholder(nome) {
 }
 
 function criarImagemProduto(produto) {
-    const moldura = criarElemento('div', 'product-image');
-
     if (!produto.imagem) {
+        const moldura = criarElemento('div', 'product-image');
         moldura.appendChild(criarPlaceholder(produto.nome));
         return moldura;
     }
+
+    const moldura = criarElemento('button', 'product-image is-zoomable');
+    moldura.type = 'button';
+    moldura.setAttribute('aria-label', `Ampliar foto de ${produto.nome}`);
 
     const imagem = document.createElement('img');
     imagem.src = produto.imagem;
     imagem.alt = produto.nome;
     imagem.loading = 'lazy';
     imagem.decoding = 'async';
+    moldura.addEventListener('click', () => abrirLightboxProduto(imagem.currentSrc || imagem.src, produto.nome));
     imagem.addEventListener('error', () => {
-        moldura.replaceChildren(criarPlaceholder(produto.nome));
+        const placeholderMoldura = criarElemento('div', 'product-image');
+        placeholderMoldura.appendChild(criarPlaceholder(produto.nome));
+        moldura.replaceWith(placeholderMoldura);
     }, { once: true });
     moldura.appendChild(imagem);
     return moldura;

@@ -11,22 +11,11 @@
     <link rel="icon" type="image/png" href="assets/icons/favicon.png">
     <link rel="stylesheet" href="css/style.css?v=20261031-5">
     <link rel="stylesheet" href="css/style-mobile-fixes.css?v=20261031-5">
-    <link rel="stylesheet" href="css/cardapio.css?v=20261031-1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-    <link rel="stylesheet" href="css/natal.css?v=20261111-1">
+    <link rel="stylesheet" href="css/cardapio.css?v=20261031-3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body class="tema-natal">
-    <div class="natal-faixa" role="note">
-        <span class="orn" aria-hidden="true">✦</span>
-        Especial de Natal: <strong>4 sobremesas • detalhes em breve</strong>
-        <a href="index.html#pudim-natal">Ver destaques</a>
-        <span class="orn" aria-hidden="true">✦</span>
-    </div>
-
+<body>
     <header class="header">
         <div class="container header-row">
             <a class="header-brand" href="index.html#inicio" aria-label="Delícias da Margarete - início">
@@ -110,8 +99,16 @@
         </div>
     </footer>
 
+    <div id="modalLightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitulo">
+        <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Fechar imagem">✕</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <p id="lightboxTitulo"></p>
+        </div>
+    </div>
+
     <script src="js/site.js?v=20261031-1"></script>
-    <script src="js/cardapio.js?v=20261031-1"></script>
+    <script src="js/cardapio.js?v=20261031-2"></script>
 </body>
 
 </html>
